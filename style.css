@@ -1,0 +1,364 @@
+/* ================= GLOBAL RESET & FONTS ================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth; /* Membuat transisi scroll sangat mulus saat diarahkan */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0b0b0b;
+  color: #f5f5f5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= BACKGROUND UTAMA (FOTO KAMU & DIA MEMUDAR) ================= */
+.main-bg-overlay {
+  position: fixed;
+  inset: 0;
+  /* GANTI 'images/bg-kita.jpg' dengan foto kalian berdua */
+  background: url('images/bg-kita.jpg') no-repeat center center;
+  background-size: cover;
+  z-index: -2;
+  opacity: 0.25; /* Mengatur seberapa memudar foto latar belakang (0.2 = sangat pudar) */
+  filter: grayscale(30%) blur(2px); /* Memberikan efek sinematik & estetik */
+}
+
+/* Layer Hitam Gradasi agar teks super kontras dan mudah dibaca */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(20,20,20,0.4) 0%, rgba(11,11,11,0.95) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Efek Partikel Hati Melayang */
+.heart-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.floating-heart {
+  position: absolute;
+  color: rgba(212, 175, 55, 0.15);
+  animation: floatUp 7s linear infinite;
+  font-size: 1.2rem;
+}
+@keyframes floatUp {
+  0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ================= SCROLL SECTION SYSTEM ================= */
+.scroll-section {
+  min-height: 100vh;
+  width: 100%;
+  padding: 80px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Animasi Elemen Muncul Saat Di-scroll (Reveal effect) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(4px);
+  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.content-box {
+  max-width: 550px;
+  width: 100%;
+  padding: 40px 30px;
+  border-radius: 24px;
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* ================= TYPOGRAPHY ================= */
+h1, h2, .main-title {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  font-weight: 400;
+}
+.section-title { font-size: 2rem; margin-bottom: 20px; color: #d4af37; text-shadow: 0 0 15px rgba(212,175,55,0.2); }
+.hint { font-size: 0.9rem; color: #ccc; font-style: italic; margin-bottom: 30px; }
+
+/* ================= BUTTONS ================= */
+.enter-btn, .hug-btn {
+  margin-top: 25px; padding: 14px 40px; background: transparent;
+  border: 1px solid #d4af37; color: #d4af37; border-radius: 30px; cursor: pointer;
+  font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 2px;
+  transition: all 0.4s ease;
+}
+.enter-btn:hover, .hug-btn:hover {
+  background: #d4af37; color: #0b0b0b; box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+}
+
+/* Music Toggle Fixed Muted */
+.music-toggle-btn {
+  position: fixed; bottom: 25px; right: 25px; z-index: 1000;
+  background: rgba(15, 15, 15, 0.7); border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #d4af37; padding: 10px 18px; border-radius: 25px; cursor: pointer;
+  font-size: 0.85rem; font-family: 'Poppins', sans-serif; backdrop-filter: blur(5px);
+  transition: all 0.3s ease; display: none;
+}
+.music-toggle-btn.visible { display: block; }
+
+/* 1. Intro Center Cover */
+.intro-container { max-width: 700px; padding: 0 20px; position: relative; }
+.wedding-badge { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 5px; color: #d4af37; margin-bottom: 25px; }
+.main-title { font-size: 2.8rem; margin-bottom: 12px; background: linear-gradient(to right, #fff, #d4af37, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.subtitle { font-size: 1.8rem; color: #d4af37; margin: 10px 0; }
+.subtitle-text { font-size: 0.95rem; color: #ccc; font-weight: 300; margin-top: 20px; }
+.scroll-hint { margin-top: 50px; font-size: 0.85rem; color: rgba(255,255,255,0.4); animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(8px); opacity: 1; } }
+
+/* 2. Polaroid Gallery (Grid Sempurna di Monitor & HP) */
+.polaroid-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+  gap: 25px; 
+  width: 100%; 
+  max-width: 900px; 
+  margin: 0 auto; 
+}
+.polaroid { 
+  background: #fff; color: #222; padding: 12px 12px 28px 12px; 
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5); cursor: pointer; 
+  aspect-ratio: 3/4; position: relative; border-radius: 4px;
+}
+.polaroid-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.polaroid.flipped .polaroid-inner { transform: rotateY(180deg); }
+.polaroid-front, .polaroid-back { position: absolute; inset: 0; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
+.polaroid-front img { width: 100%; height: 100%; object-fit: cover; }
+.polaroid-back { transform: rotateY(180deg); background: #faf8f5; padding: 15px; font-size: 1rem; font-family: 'Playfair Display', serif; text-align: center; line-height: 1.5; color: #333; }
+
+/* 3. Countdown */
+.countdown-box { font-size: 4.5rem; font-weight: bold; font-family: 'Cinzel', serif; color: #fff; margin: 20px 0; text-shadow: 0 0 20px rgba(255,255,255,0.1); }
+.countdown-box .unit { font-size: 1.2rem; color: #d4af37; display: block; letter-spacing: 3px; margin-top: -5px; font-weight: 400; }
+.anniversary-note { font-size: 0.95rem; color: #ccc; margin-top: 20px; line-height: 1.6; }
+
+/* 4. Final Halaman Rumah */
+.final-text { font-family: 'Playfair Display', serif; font-size: 1.35rem; line-height: 2; font-style: italic; color: #f0f0f0; }
+.signature { font-family: 'Cinzel', serif; font-size: 1rem; color: #d4af37; margin-top: 30px; letter-spacing: 2px; }
+
+/* Virtual Hug Blast Effect */
+.heart-overlay { position: fixed; inset: 0; pointer-events: none; display: none; align-items: center; justify-content: center; font-size: 8rem; z-index: 999; }
+.heart-overlay.show { display: flex; animation: heartPop 2.2s ease-in-out forwards; }
+@keyframes heartPop {
+  0% { opacity: 0; transform: scale(0.3); }
+  30% { opacity: 1; transform: scale(1.3); filter: drop-shadow(0 0 25px rgba(255,0,0,0.6)); }
+  100% { opacity: 0; transform: scale(1) translateY(-140px); }
+}
+
+/* ================= OVERLAY VIDEO PEMBUKA ================= */
+.video-overlay {
+  position: fixed; inset: 0; background: #000; z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.video-overlay.show-video { display: flex; opacity: 1; }
+.video-overlay video { width: 100%; height: 100%; object-fit: contain; }
+.skip-video-btn {
+  position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.6);
+  color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 8px 18px;
+  border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-family: 'Poppins', sans-serif;
+  z-index: 10000; transition: all 0.3s;
+}
+
+/* ================= RESPONSIVITAS MOBIL / HP ================= */
+@media (max-width: 768px) {
+  .polaroid-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 450px; }
+  .polaroid-back { font-size: 0.8rem; padding: 10px; }
+  .main-title { font-size: 2rem; }
+  .subtitle { font-size: 1.4rem; }
+  .countdown-box { font-size: 3.2rem; }
+  .final-text { font-size: 1.1rem; line-height: 1.8; }
+}
+
+@media (max-width: 400px) {
+  .polaroid-grid { grid-template-columns: 1fr; max-width: 240px; } /* Menyesuaikan layar HP yang sangat kecil */
+}
+/* ================= VIDEO DIBAGIAN BAWAH STYLE ================= */
+.video-bottom-container {
+  margin-top: 50px;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.video-bottom-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: #d4af37;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.video-bottom-container video {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  outline: none;
+  background: #000;
+}
+
+@media (max-width: 768px) {
+  .video-bottom-container {
+    max-width: 100%;
+    padding: 15px 10px;
+  }
+  .video-bottom-title {
+    font-size: 0.9rem;
+  }
+}
+/* ================= DEKORASI INTRO TAMBAHAN ROMANTIS ================= */
+.live-ticker {
+  margin: 25px auto;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 20px;
+  border-radius: 50px;
+  max-width: 450px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.ticker-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.ticker-timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Cinzel', serif;
+  color: #d4af37;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.t-block {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 2px 8px;
+  border-radius: 6px;
+  min-width: 50px;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mini-note {
+  max-width: 500px;
+  margin: 20px auto;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #e0e0e0;
+  padding: 0 15px;
+}
+
+.love-trigger-btn {
+  background: linear-gradient(135deg, #d4af37 0%, #b89324 100%);
+  color: #0b0b0b;
+  border: none;
+  padding: 10px 25px;
+  font-size: 0.85rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(212,175,55,0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.love-trigger-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(212,175,55,0.5);
+}
+
+/* Modifikasi jarak hint di bawah */
+.subtitle-text {
+  margin-top: 35px !important;
+}
+/* ================= ANIMASI SURAT CINTA INTERAKTIF ================= */
+.mini-note {
+  max-width: 500px;
+  margin: 20px auto;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #e0e0e0;
+  padding: 0px 25px;
+  max-height: 0; /* Tersembunyi di awal */
+  opacity: 0;
+  overflow: hidden;
+  transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+  border: 1px solid transparent;
+}
+
+/* Kelas yang dipicu oleh JavaScript saat tombol diklik */
+.mini-note.letter-open {
+  max-height: 400px; /* Batas maksimum tinggi kotak surat saat membuka */
+  opacity: 1;
+  padding: 25px;
+  margin-top: 25px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+#loveLetterText {
+  text-align: left; /* Teks rata kiri khas penulisan surat formal-romantis */
+  white-space: normal;
+  word-wrap: break-word;
+  letter-spacing: 0.5px;
+}
+
+/* Efek kursor mengetik berkedip di akhir kalimat */
+#loveLetterText::after {
+  content: '✍️';
+  animation: blink 1s infinite;
+  font-style: normal;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untukmu, Carina ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="youtubePlayer" style="display: none;"></div>
+
+  <div class="main-bg-overlay"></div>
+
+  <div class="heart-bg" id="heartBg"></div>
+
+  <div id="videoOverlay" class="video-overlay">
+    <video id="introVideo" playsinline>
+      <source src="download.mp4" type="video/mp4">
+    </video>
+    <button class="skip-video-btn" onclick="skipVideo()">Lewati Video ✕</button>
+  </div>
+
+  <button id="musicToggle" class="music-toggle-btn" onclick="toggleMusic()">🎵 Mute</button>
+
+<section id="intro" class="scroll-section">
+    <div class="intro-container">
+      <div class="wedding-badge">The Journey of Us</div>
+      <h1 class="main-title">Akbar Nugraha</h1>
+      <h2 class="subtitle">&</h2>
+      <h3 class="main-title">Carina Yulia Putri</h3>
+      
+      <div class="live-ticker">
+        <p class="ticker-title">Menghitung Setiap Detik Indah Bersamamu:</p>
+        <div id="liveTimer" class="ticker-timer">Loading momen indah...</div>
+      </div>
+
+      <div class="mini-note" id="loveLetterWrapper">
+        <div id="loveLetterText"></div>
+      </div>
+
+      <button class="love-trigger-btn" id="triggerBtn" onclick="triggerIntroSurprise()">Klik untuk Carina 💖</button>
+
+      <p class="subtitle-text">Genggam tanganku, dan gulir ke bawah perlahan...</p>
+      <div class="scroll-hint">↓ Gulir ke bawah</div>
+    </div>
+    <div class="video-bottom-container">
+      <p class="video-bottom-title">🎥 animasi carina & akbar</p>
+      <video id="bottomVideo" controls playsinline>
+        <source src="video-pembuka.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+  
+  <section id="gallery" class="scroll-section reveal">
+    <h2 class="section-title">Galeri Kenangan</h2>
+    <p class="hint">Sentuh foto untuk melihat cerita di baliknya.</p>
+    
+    <div class="polaroid-grid" id="polaroidGrid"></div>
+  </section>
+
+  <section id="countdown" class="scroll-section reveal">
+    <div class="content-box">
+      <h2 class="section-title">Hari demi Hari Bersamamu</h2>
+      <p class="hint">Siapa sangka, dari sebuah pertemuan sederhana, kita bisa melangkah sejauh ini dan menjadi rumah bagi satu sama lain.</p>
+      <div class="countdown-box">
+        <span class="unit">I LOVE YOU ❤️</span>
+  </section>
+
+  <section id="final" class="scroll-section reveal">
+    <div class="content-box final-box">
+      <p class="final-text">
+        "Aku tidak bisa menjanjikan perjalanan yang selalu sempurna. Namun selama genggaman tanganmu masih di sana, aku akan selalu memilih berjuang untuk menjadi rumah terbaik tempatmu pulang."
+      </p>
+      <div class="signature">Dengan Seluruh Cintaku, Akbar ❤️</div>
+      <button class="hug-btn" onclick="showHug()">Kirim Peluk Virtual 🤍</button>
+    </div>
+    <div id="heartOverlay" class="heart-overlay"></div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
